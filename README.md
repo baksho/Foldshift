@@ -1,6 +1,4 @@
-# FoldShift
-
-**Calibrated causal-effect screening for protein language model features — and whether it survives a change of fold.**
+# Calibrated causal-effect screening for protein language model features — and whether it survives a change of fold.
 
 Inside ESM-2 sit sparse latent features. For any latent you can ask a cheap question (what do its
 activation statistics and decoder geometry look like — free) or an expensive one (how much does the
