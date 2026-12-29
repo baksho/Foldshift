@@ -26,13 +26,13 @@ The measurable form: empirical coverage of conformal prediction intervals for ca
 
 ## 4. Related work
 
-### Already done: interpretable features in protein language models
+### Interpretable features in protein language models
 
 Sparse autoencoders trained on ESM-2 embeddings yield thousands of interpretable features covering binding sites, structural motifs and functional domains ([Simon & Zou 2025](https://doi.org/10.1038/s41592-025-02836-7), not read in full). Sparse features are more interpretable than ESM2 neurons across all tested layers ([Gujral et al. 2025](https://doi.org/10.1073/pnas.2506316122), not read in full).
 
 Those are annotation-alignment claims, not causal ones, and an earlier draft of this document wrongly treated them as settling whether sparse features are a better basis for causal explanation. The causal comparison has been made, in language models, and it went against SAEs: MLP neurons are as sparse a feature basis as SAEs, neuron-basis circuits reach similar faithfulness and completeness using a similar number of features, and the authors recommend that future SAE work include a neuron-basis baseline ([Arora et al. 2026](https://doi.org/10.48550/arXiv.2601.22594), not read in full). The causal-variable track of the benchmark below found the same, with SAE and PCA features generally not beating plain neurons. The comparison has not been run in a protein language model, which leaves a narrow opening, but the prior from language models is that neurons tie.
 
-### Already done: causal circuits in protein language models
+### Causal circuits in protein language models
 
 Indirect-effect ranking of SAE latent-token nodes in ESM-2 650M, compared against activation-difference ranking, with the conclusion that activation magnitude does not necessarily reflect causal importance ([Mohanty et al. 2026](https://doi.org/10.64898/2026.08.28.747907), not read in full). Indirect-effect circuits resolved about 88% of cases against about 15% for activation-difference ranking. Limited to one model, one protein, one detailed SAE layer, two representative mutation pairs.
 
@@ -40,11 +40,11 @@ A causal circuit-discovery framework using SAE latents as units of intervention,
 
 Cross-layer transcoders that learn sparse latents jointly across layers, recovering 82 to 89 percent of original ESM2 performance on protein family classification and function prediction, motivated explicitly by the claim that existing methods treat each layer independently and so miss cross-layer computation ([Tsui et al. 2026](https://doi.org/10.48550/arXiv.2602.12026), not read in full). The same group has extended this to a generative protein model ([Tsui et al., ProGenMech](https://doi.org/10.48550/arXiv.2606.16044), not read in full). This is an active group publishing serially in exactly this subfield, at main-track venues.
 
-### Already done: attribution-method comparison in a protein language model, at input level
+### Attribution-method comparison in a protein language model, at input level
 
 An epitope-grounded residue-level benchmark for attribution faithfulness in protein allergenicity models, testing integrated gradients, occlusion, attention weights, grad-times-input and SmoothGrad-IG across frozen ESM-2, a multi-task ESM-2 variant and DeepPlantAllergy, finding that classification-head explanation signals did not significantly exceed random in alignment with annotated epitopes, while integrated gradients passed a functional masking test ([Mahmud et al. 2026](https://doi.org/10.48550/arXiv.2606.22181), not read in full). Its stated conceptual contribution separates model faithfulness, meaning the highlighted residues causally influence the prediction, from biological faithfulness, meaning they coincide with annotated sites. That is the same distinction this proposal treats as a design requirement, already published in this domain, so it is a citation to engage with rather than a point to introduce. Two things keep an opening: the comparison is at the input-residue level rather than over internal units, and it runs on fine-tuned classification heads rather than native readouts.
 
-### Already done: the statistical machinery, in other domains
+### The statistical machinery, in other domains
 
 Attribution patching as a prefilter with real patching for verification, plus a diagnostic yielding an upper confidence bound on the largest missed false negative ([Kramár et al. 2024](https://doi.org/10.48550/arXiv.2403.00745)). Not a per-node interval and not a calibrated probability; assumes approximate additivity and normality.
 
@@ -56,7 +56,7 @@ Generalization bounds and bootstrap concept prediction sets with coverage guaran
 
 Prediction of SAE steering stability and collateral spread from intervention-free statistics, reporting rank correlation with no calibration or prediction intervals, and finding method-level but not mechanism-level transfer ([Duan 2026](https://doi.org/10.48550/arXiv.2606.08365)).
 
-### Already done: benchmarking mechanistic explanations
+### Benchmarking mechanistic explanations
 
 A mature benchmark with circuit-localization and causal-variable tracks, fixed counterfactual pairs, normalized faithfulness metrics, public leaderboards, a submission portal and a private test set ([Mueller et al. 2025](https://doi.org/10.48550/arXiv.2504.13151)); it covers only large language models and names other modalities as future work. Ground truth by construction exists via semi-synthetic transformers with known circuits ([Gupta et al. 2024](https://doi.org/10.48550/arXiv.2407.14494), not read in full). So the original ProteinCausalBench premise, that quantitative comparison of mechanistic explanations has not been built, does not hold in general.
 
@@ -98,14 +98,6 @@ Anchor on ESM-2-8M, where published SAEs exist and an exhaustive sweep is afford
 
 **Cut:** SAE training. The fine-tuned classification head. Multi-model scope at the outset. The toolkit framing. The leaderboard, submission portal, and the word benchmark in the title.
 
-## 7. Venue
-
-**Best fit: MLBio**, the joint meeting of Machine Learning in Computational Biology and Machine Learning in Structural Biology, next edition 2027. Location, dates and call for papers are not yet announced; the organisers direct people to the MLBio Google Group. This is a protein-ML audience that would care about pLM interpretability on its own terms, which matters because the contribution is domain-specific.
-
-**Secondary: BlackboxNLP**, co-located with EMNLP, which carries mechanistic interpretability and meta-evaluation of analysis methods among its topics and runs a special track of up to six pages for papers reproducing established interpretability results. The census and fold-stratified replication fit that track almost exactly. The cost is audience fit: it is an NLP workshop, and a protein paper sits off-centre there even though ESM-2 is a masked language model.
-
-If the transfer result is strong and the competence control is airtight, the work targets a main-track submission instead, and the ICML precedent in this exact subfield shows that is attainable.
-
-## 8. Risks
+## 7. Risks
 
 The calibration method itself is the weakest part of the contribution, since the cheap-estimator-with-error-structure slot is occupied; the paper's weight must sit on the transfer finding and the census. Findings on an 8M model may not carry to 650M. A clean null needs the competence control to be believable at all. An unattributed collapse is an anecdote. The attribution-patching groups name sparse features as their next target, and an active protein-circuits group is publishing serially in this subfield, so the broad space is contested; the calibration and transfer question is the part nobody is currently racing.
