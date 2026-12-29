@@ -12,3 +12,4 @@ data/interim/
 *.pt
 *.safetensors
 .DS_Store
+/Publication.docx
